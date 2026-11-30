@@ -1,5 +1,6 @@
 package me.spectral8420.throwableBricks.listener;
 
+import me.spectral8420.throwableBricks.GlobalState;
 import me.spectral8420.throwableBricks.config.ConfigManager;
 import me.spectral8420.throwableBricks.tracker.CooldownTracker;
 import me.spectral8420.throwableBricks.helper.ThrowHelper;
@@ -23,6 +24,10 @@ import org.bukkit.util.Vector;
 public class ThrowingListener implements Listener {
     @EventHandler
     public void onThrow(final PlayerInteractEvent event) {
+        if(!GlobalState.isEnabled()) {
+            return;
+        }
+
         Player player = event.getPlayer();
         World world = player.getWorld();
         Action action = event.getAction();
@@ -37,7 +42,7 @@ public class ThrowingListener implements Listener {
             Material type = block.getType();
             
             //let flame bricks work like arrows
-            if (type != Material.CAMPFIRE && type != Material.SOUL_CAMPFIRE && 
+            if(type != Material.CAMPFIRE && type != Material.SOUL_CAMPFIRE &&
                 type != Material.TNT && !type.name().contains("CANDLE")) {
                 return; 
             }

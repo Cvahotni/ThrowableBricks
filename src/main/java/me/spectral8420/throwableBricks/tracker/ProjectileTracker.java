@@ -134,7 +134,11 @@ public class ProjectileTracker {
             double distance = 1000.0;
             Vector closest = offsets.getFirst();
 
-            boolean isFlaming = entity.getItemStack().getItemMeta() != null && entity.getItemStack().getItemMeta().hasEnchant(Enchantment.FLAME);
+            boolean isFlaming = (
+                    entity.getItemStack().getItemMeta() != null && (
+                                    entity.getItemStack().getItemMeta().hasEnchant(Enchantment.FLAME) ||
+                                            entity.getItemStack().getItemMeta().hasEnchant(Enchantment.FIRE_ASPECT))
+            );
 
             for(Vector offset : offsets) {
                 Location modifiedLocation = new Location(
@@ -280,7 +284,7 @@ public class ProjectileTracker {
         }
 
         //burn the living
-        if(itemMeta.hasEnchant(Enchantment.FLAME)) {
+        if(itemMeta.hasEnchant(Enchantment.FLAME) || itemMeta.hasEnchant(Enchantment.FIRE_ASPECT)) {
             livingEntity.setFireTicks(100);
         }
 

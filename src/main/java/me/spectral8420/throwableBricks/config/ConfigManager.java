@@ -141,7 +141,7 @@ public class ConfigManager {
         }
 
         catch(Exception e) {
-            ConsoleHelper.log(ChatColor.RED + "There was an exception whilst loading the config file: " + e);
+            ConsoleHelper.sendMessage(ChatColor.RED + "There was an exception whilst loading the config file: " + e);
         }
 
         plugin.saveConfig();
@@ -168,7 +168,7 @@ public class ConfigManager {
         }
 
         catch(Exception e) {
-            ConsoleHelper.log(ChatColor.RED + "There was an exception whilst saving the config file: " + e);
+            ConsoleHelper.sendMessage(ChatColor.RED + "There was an exception whilst saving the config file: " + e);
         }
 
         plugin.saveConfig();
@@ -189,7 +189,7 @@ public class ConfigManager {
             int tokenSpiltAmount = 3;
 
             if(split.length != tokenSpiltAmount) {
-                ConsoleHelper.log(ChatColor.RED + "Invalid potion effect: " + line);
+                ConsoleHelper.sendMessage(ChatColor.RED + "Invalid potion effect: " + line);
                 continue;
             }
 
@@ -197,7 +197,7 @@ public class ConfigManager {
                 PotionEffectType type = PotionEffectType.getByName(split[0]);
 
                 if(type == null) {
-                    ConsoleHelper.log(ChatColor.RED + "Invalid potion effect, type not found: " + split[0]);
+                    ConsoleHelper.sendMessage(ChatColor.RED + "Invalid potion effect, type not found: " + split[0]);
                     continue;
                 }
 
@@ -208,7 +208,7 @@ public class ConfigManager {
             }
 
             catch (Exception e) {
-                ConsoleHelper.log(ChatColor.RED + "Exception whilst processing potion effect: " + line);
+                ConsoleHelper.sendMessage(ChatColor.RED + "Exception whilst processing potion effect: " + line);
             }
         }
     }

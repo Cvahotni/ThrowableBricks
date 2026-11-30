@@ -76,7 +76,7 @@ public class WorldGuardCompatibility {
             }
 
             else {
-                ConsoleHelper.log(ChatColor.RED + "Could not register world guard flag: " + e.getMessage());
+                ConsoleHelper.sendMessage(ChatColor.RED + "Could not register world guard flag: " + e.getMessage());
             }
         }
     }

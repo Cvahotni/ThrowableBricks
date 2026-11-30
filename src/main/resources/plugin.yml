@@ -1,4 +1,12 @@
 name: ThrowableBricks
-version: '1.5-SNAPSHOT'
+version: '1.6-SNAPSHOT'
 main: me.spectral8420.throwableBricks.ThrowableBricks
 api-version: '1.21'
+
+commands:
+  brickenable:
+    description: "Enable throwable bricks globally"
+    permission: "bricks.admim"
+  brickdisable:
+    description: "Disable throwable bricks globally"
+    permission: "bricks.admin"

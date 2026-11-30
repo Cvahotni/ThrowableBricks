@@ -1,5 +1,6 @@
 package me.spectral8420.throwableBricks;
 
+import me.spectral8420.throwableBricks.command.CustomCommandManager;
 import me.spectral8420.throwableBricks.compatibility.CompatibilityChecks;
 import me.spectral8420.throwableBricks.compatibility.LandsCompatibility;
 import me.spectral8420.throwableBricks.compatibility.WorldGuardCompatibility;
@@ -30,13 +31,15 @@ public final class ThrowableBricks extends JavaPlugin {
             LandsCompatibility.setup(this);
         }
 
+        CustomCommandManager.registerAllCommands(this);
         ConfigManager.load(this);
-        ConsoleHelper.log(ChatColor.GREEN + "ThrowableBricks has been enabled!");
+        
+        ConsoleHelper.sendMessage(ChatColor.GREEN + "ThrowableBricks has been enabled!");
     }
 
     @Override
     public void onDisable() {
         ConfigManager.save(this);
-        ConsoleHelper.log(ChatColor.RED + "ThrowableBricks has been disabled!");
+        ConsoleHelper.sendMessage(ChatColor.RED + "ThrowableBricks has been disabled!");
     }
 }

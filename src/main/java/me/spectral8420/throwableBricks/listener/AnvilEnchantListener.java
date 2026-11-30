@@ -1,5 +1,6 @@
 package me.spectral8420.throwableBricks.listener;
 
+import me.spectral8420.throwableBricks.GlobalState;
 import me.spectral8420.throwableBricks.ThrowableBricks;
 import me.spectral8420.throwableBricks.config.ConfigManager;
 import org.bukkit.Bukkit;
@@ -15,6 +16,7 @@ import org.bukkit.inventory.AnvilInventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.view.AnvilView;
 
 public class AnvilEnchantListener implements Listener {
     private final ThrowableBricks plugin;
@@ -25,6 +27,10 @@ public class AnvilEnchantListener implements Listener {
 
     @EventHandler
     public void onAnvilPrepare(PrepareAnvilEvent event) {
+        if(!GlobalState.isEnabled()) {
+            return;
+        }
+
         if(!ConfigManager.allowEnchantmentsOnThrowableItem()) {
             return;
         }
@@ -36,21 +42,27 @@ public class AnvilEnchantListener implements Listener {
             return;
         }
 
-        String renameText = event.getInventory().getRenameText();
+        AnvilView anvilView = event.getView();
+
+        String renameText = anvilView.getRenameText();
         boolean hasRename = renameText != null && !renameText.isEmpty();
 
         //if just looking to rename
+
         if(sacrifice == null) {
             if(hasRename) {
                 ItemStack result = target.clone();
                 ItemMeta resultMeta = result.getItemMeta();
+
                 if(resultMeta != null) {
                     resultMeta.setDisplayName(renameText);
                     result.setItemMeta(resultMeta);
+
                     event.setResult(result);
-                    event.getInventory().setRepairCost(1); //add exp cost if wanted
+                    anvilView.setRepairCost(1); //add exp cost if wanted
                 }
             }
+
             return;
         }
 
@@ -95,17 +107,16 @@ public class AnvilEnchantListener implements Listener {
 
                 result.setItemMeta(resultMeta);
                 event.setResult(result);
-                event.getInventory().setRepairCost(powerLevel > 0 || punchLevel > 0 || flameLevel > 0 ? 2 : 1); //add exp cost if wanted
+                anvilView.setRepairCost(powerLevel > 0 || punchLevel > 0 || flameLevel > 0 ? 2 : 1); //add exp cost if wanted
             }
         }
 
         //helps to keep exp cost visible
-        org.bukkit.Bukkit.getScheduler().runTask((org.bukkit.plugin.Plugin)this.plugin, () -> {
-            if(event.getView().getPlayer() instanceof Player p) {
-                p.updateInventory();
+        org.bukkit.Bukkit.getScheduler().runTask(this.plugin, () -> {
+            if(event.getView().getPlayer() instanceof Player player) {
+                player.updateInventory();
             }
         });
-
     }
 
     @EventHandler
